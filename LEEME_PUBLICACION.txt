@@ -1,0 +1,13 @@
+GYM PRO V54 — Publicación GitHub Pages y sincronización Drive
+
+Repositorio: https://github.com/germanmartinrodriguez-creator/GYM-PRO
+Web esperada: https://germanmartinrodriguez-creator.github.io/GYM-PRO/
+Publicar TODOS los archivos en la raíz de la rama main, SIN subir el ZIP como archivo.
+No borrar previamente la carpeta media/ del repo: pertenece a una versión anterior.
+Esta versión inicia registros nuevos mediante claves locales gympro_v54 y sincronización gympro_v54_sync.
+La primera sincronización manual solicita confirmación si Drive contiene datos anteriores.
+Después, activar sincronización automática en Ajustes en cada dispositivo.
+El servidor de Apps Script debe estar desplegado y permitir lectura/escritura desde el navegador.
+IMPORTANTE: la sincronización resuelve conflictos pidiendo elegir copia en caso de dos cambios simultáneos.
+No se ha podido validar la conectividad real del Apps Script desde este entorno.
+Los medios mp4 se cargan desde la web, no están precargados offline.
