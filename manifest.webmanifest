@@ -1,12 +1,12 @@
 {
   "name": "GYM PRO",
   "short_name": "GYM PRO",
-  "description": "Entrenamiento, progreso y sincronización de GYM PRO",
+  "description": "Entrenamiento, progreso y sincronización de GYM PRO V54",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#0b5fa5",
+  "background_color": "#eef3f9",
+  "theme_color": "#102b4d",
   "orientation": "any",
   "icons": [
     {
