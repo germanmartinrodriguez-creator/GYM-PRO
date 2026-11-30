@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.4 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.5 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
 :root{--nav:#102b4d;--blue:#1677e8;--bg:#eef3f9;--text:#183250;--muted:#647994;--line:#d9e4ef;--green:#0c9869}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,Arial}header{background:var(--nav);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header strong{font-size:25px}nav{display:flex;gap:7px;flex-wrap:wrap}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:var(--text);font-weight:650}nav button{background:transparent;color:#dceaff;border:0}nav button.active,.choice.active{background:var(--blue);color:white;border-color:var(--blue)}main{max-width:1150px;margin:22px auto;padding:0 16px 50px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #193d6010}h1{font-size:25px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 8px}p{line-height:1.5}.muted,small{color:var(--muted)}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:13px;font-weight:650}input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd9e7;border-radius:8px;background:#fff;color:var(--text);font:inherit}textarea{min-height:100px;resize:vertical}.primary{background:var(--blue);color:white;border-color:var(--blue)}.secondary{background:#e9f3ff;border-color:#c8def7}.danger{color:#ad3340}.pill{background:#e8f3ff;color:#1761ac;padding:5px 10px;border-radius:20px;font-size:12px}.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.exercise h3{margin:0 0 4px}.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.set{background:#f5f8fc;padding:10px;border-radius:10px}.set strong{font-size:12px}.set .grid{grid-template-columns:1fr 1fr;gap:7px}.note{background:#f2f7fd;border-left:4px solid var(--blue);padding:12px;border-radius:7px}.hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.stat{padding:13px;background:#f4f8fd;border-radius:10px}.stat strong{font-size:22px;display:block}.chart{width:100%;height:235px;background:#f8fbff;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}footer{color:var(--muted);font-size:12px;text-align:center;padding:15px}@media(max-width:700px){.grid,.grid.two,.sets{grid-template-columns:1fr}header{padding:14px}nav button{padding:8px}main{margin:12px auto}.panel{padding:15px}}
 .material-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.material{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:10px}.dot{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 8px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-head{text-align:center;color:var(--muted);font-weight:700;padding:9px}.cal-day{min-height:93px;border:1px solid var(--line);border-radius:9px;padding:8px;overflow:hidden}.cal-empty{min-height:93px}.cal-event{display:block;width:100%;font-size:11px;text-align:left;padding:5px;margin-top:5px;background:#e7f2ff;border:1px solid #c8e1ff;color:#12518a;white-space:normal;overflow-wrap:anywhere}@media(max-width:700px){.material-grid{grid-template-columns:repeat(2,1fr)}.calendar{gap:3px}.cal-day{padding:3px;min-height:72px}.cal-event{font-size:9px;padding:3px}.cal-empty{min-height:72px}}
 
@@ -81,7 +81,7 @@ function timerWidget(kind){const t=getTimer(kind);return `<div class="timer-pane
 function formatTimer(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
 function bindTimer(kind,rerender){document.querySelectorAll('[data-timer-kind="'+kind+'"] [data-timer]').forEach(b=>b.onclick=()=>{if(b.dataset.timer==='reset'&&!confirm('¿Reiniciar el cronómetro de esta sesión?'))return;timerAction(kind,b.dataset.timer);rerender()})}
 setInterval(()=>{document.querySelectorAll('[data-timer-kind]').forEach(x=>{const v=x.querySelector('.timer-display');if(v)v.textContent=formatTimer(timerSeconds(x.dataset.timerKind))})},1000);
-// V54.4: borradores independientes de los registros finalizados. Nunca se sincronizan a Drive como entrenamientos terminados.
+// V54.5: borradores independientes de los registros finalizados. Nunca se sincronizan a Drive como entrenamientos terminados.
 const WORK_DRAFT_PREFIX='gympro_v54_4_workdraft_';
 function workDraftKey(mode,day){return WORK_DRAFT_PREFIX+mode+'_'+day}
 function loadWorkDraft(mode,day){try{const x=JSON.parse(localStorage.getItem(workDraftKey(mode,day)));return x&&Array.isArray(x.items)?x:null}catch{return null}}
@@ -108,8 +108,12 @@ function drawWorkout(box){
   persist();
  };
  const renderList=()=>{
+  if(session.paused){
+   box.innerHTML=`<div class="panel"><h2>⏸ Entrenamiento en pausa</h2><p>Tu entrenamiento de ${esc(DAYS[DAYKEY.indexOf(day)])} está guardado como borrador local. Puedes continuar más tarde, incluso después de cerrar la aplicación.</p><button class="primary" id="resumeWorkout">▶ Reanudar entrenamiento</button></div>`;
+   box.querySelector('#resumeWorkout').onclick=()=>{session.paused=false;persist();renderList()};return;
+  }
   const items=session.items,total=items.reduce((a,x)=>a+x.sets,0);
-  box.innerHTML=`<div class="panel"><div class="flex" style="justify-content:space-between"><div><h2>${mode==='bench'?'Banco y mancuernas':'Gomas'} · ${DAYS[DAYKEY.indexOf(day)]}</h2><span class="muted">${items.length} ejercicios · ${total} series previstas · borrador guardado automáticamente</span></div>${field('Fecha','workDate','date',session.workDate||today())}</div>${previousDurationLabel(latestRoutineDuration(mode,day))}${timerWidget('work_'+mode+'_'+day)}<div class="grid two">${field('Duración (minutos; editable)','workMinutes','number',session.workMinutes??'','min="0" step="1"')}</div><div class="note">Los datos se guardan automáticamente en este dispositivo. Puedes salir y regresar sin perderlos. Los ejercicios marcados como no realizados permanecen visibles.</div><div id="exlist"></div><div class="flex" style="margin:12px 0"><button id="addExercise" class="secondary">＋ Añadir ejercicio solo hoy</button></div>${ta('Sensaciones y notas de la sesión','workNotes',session.workNotes||'')}<div class="flex" style="margin-top:14px"><button class="primary" id="saveWorkout">Guardar entrenamiento</button><button id="discardWorkout" class="danger">Descartar borrador de esta sesión</button></div></div>`;
+  box.innerHTML=`<div class="panel"><div class="flex" style="justify-content:space-between"><div><h2>${mode==='bench'?'Banco y mancuernas':'Gomas'} · ${DAYS[DAYKEY.indexOf(day)]}</h2><span class="muted">${items.length} ejercicios · ${total} series previstas · borrador guardado automáticamente</span></div>${field('Fecha','workDate','date',session.workDate||today())}</div>${previousDurationLabel(latestRoutineDuration(mode,day))}${timerWidget('work_'+mode+'_'+day)}<div class="grid two">${field('Duración (minutos; editable)','workMinutes','number',session.workMinutes??'','min="0" step="1"')}</div><div class="note">Los datos se guardan automáticamente en este dispositivo. Puedes salir y regresar sin perderlos. Los ejercicios marcados como no realizados permanecen visibles.</div><div id="exlist"></div><div class="flex" style="margin:12px 0"><button id="addExercise" class="secondary">＋ Añadir ejercicio solo hoy</button></div>${ta('Sensaciones y notas de la sesión','workNotes',session.workNotes||'')}<div class="flex" style="margin-top:14px"><button class="secondary" id="pauseWorkout">⏸ Pausar entrenamiento</button><button class="primary" id="saveWorkout">Guardar entrenamiento</button><button id="discardWorkout" class="danger">Descartar borrador de esta sesión</button></div></div>`;
   bindTimer('work_'+mode+'_'+day,()=>{capture();renderList()});
   const list=box.querySelector('#exlist');items.forEach((x,i)=>{
    const c=el('div',{class:'exercise'+(x.status==='skipped'?' work-skipped':'')});const known=exerciseByName(x.name);
@@ -123,11 +127,30 @@ function drawWorkout(box){
   box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{capture();const x=items[+b.dataset.remove];x.status=x.status==='skipped'?'pending':'skipped';persist();renderList()});
   box.querySelectorAll('[data-replace]').forEach(b=>b.onclick=()=>{capture();const i=+b.dataset.replace;chooseExercise(x=>{session.items[i]={...session.items[i],name:x.name,status:'pending'};persist();renderList()},items[i].name,true)});
   box.querySelector('#addExercise').onclick=()=>{capture();chooseExercise(x=>{items.push({name:x.name,sets:2,reps:'10–15',status:'pending',reason:'',values:[]});persist();renderList()})};
+  box.querySelector('#pauseWorkout').onclick=()=>{
+   capture();session.paused=true;
+   if(!persist()){session.paused=false;return}
+   timerAction('work_'+mode+'_'+day,'pause');renderList();
+  };
   box.querySelector('#discardWorkout').onclick=()=>{if(confirm('¿Borrar definitivamente el borrador de ESTA sesión? Los entrenamientos ya guardados no se borrarán.')){localStorage.removeItem(key);session=initial();renderList()}};
   box.querySelector('#saveWorkout').onclick=()=>{
    capture();const date=session.workDate;if(!date)return notice('Indica la fecha.');
+   const pending=[];
+   items.forEach((x,i)=>{
+    if(x.status==='skipped')return;
+    const incomplete=[];
+    for(let j=0;j<x.sets;j++){
+     const v=x.values?.[j]||{},r=String(v.reps??'').trim(),w=String(v.load??'').trim();
+     if(!r||!Number.isFinite(Number(r))||Number(r)<=0)incomplete.push(j+1);
+    }
+    if(incomplete.length)pending.push(`${i+1}. ${x.name} — ${incomplete.length===x.sets?'sin registrar':`series ${incomplete.join(', ')} pendientes`}`);
+   });
+   if(pending.length){
+    notice('No se puede finalizar: hay ejercicios pendientes.\n\n'+pending.join('\n')+'\n\nCompleta sus repeticiones o marca «No hacer hoy» en cada ejercicio pendiente. Puedes pulsar «Pausar entrenamiento» para continuar más tarde.');
+    return;
+   }
    const exercises=items.map(x=>({name:x.name,plannedReps:x.reps,status:x.status==='skipped'?'skipped':'done',skipReason:x.reason||'',sets:Array.from({length:x.sets},(_,j)=>({reps:x.values?.[j]?.reps===''||x.values?.[j]?.reps==null?null:Number(x.values[j].reps),load:x.values?.[j]?.load||''})),effort:x.effort===''||x.effort==null?null:Number(x.effort),pain:x.pain===''||x.pain==null?null:Number(x.pain)}));
-   if(!exercises.some(x=>x.status!=='skipped'&&x.sets.some(s=>s.reps!==null||s.load)))return notice('Introduce al menos una serie antes de guardar.');
+   if(!exercises.some(x=>x.status!=='skipped'))return notice('No hay ejercicios realizados. Marca los que no has hecho y conserva la sesión en pausa si vas a continuar más tarde.');
    const timerId='work_'+mode+'_'+day,duration=session.workMinutes!==''?Number(session.workMinutes):Math.ceil(timerSeconds(timerId)/60);
    const record={id:Date.now(),date,mode,day,minutes:duration,exercises,notes:session.workNotes||''};
    if(!verifiedSaveRecord('workouts',record))return;
