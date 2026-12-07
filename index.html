@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.10 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.11 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
 :root{--nav:#102b4d;--blue:#1677e8;--bg:#eef3f9;--text:#183250;--muted:#647994;--line:#d9e4ef;--green:#0c9869}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,Arial}header{background:var(--nav);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header strong{font-size:25px}nav{display:flex;gap:7px;flex-wrap:wrap}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:var(--text);font-weight:650}nav button{background:transparent;color:#dceaff;border:0}nav button.active,.choice.active{background:var(--blue);color:white;border-color:var(--blue)}main{max-width:1150px;margin:22px auto;padding:0 16px 50px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #193d6010}h1{font-size:25px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 8px}p{line-height:1.5}.muted,small{color:var(--muted)}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:13px;font-weight:650}input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd9e7;border-radius:8px;background:#fff;color:var(--text);font:inherit}textarea{min-height:100px;resize:vertical}.primary{background:var(--blue);color:white;border-color:var(--blue)}.secondary{background:#e9f3ff;border-color:#c8def7}.danger{color:#ad3340}.pill{background:#e8f3ff;color:#1761ac;padding:5px 10px;border-radius:20px;font-size:12px}.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.exercise h3{margin:0 0 4px}.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.set{background:#f5f8fc;padding:10px;border-radius:10px}.set strong{font-size:12px}.set .grid{grid-template-columns:1fr 1fr;gap:7px}.note{background:#f2f7fd;border-left:4px solid var(--blue);padding:12px;border-radius:7px}.hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.stat{padding:13px;background:#f4f8fd;border-radius:10px}.stat strong{font-size:22px;display:block}.chart{width:100%;height:235px;background:#f8fbff;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}footer{color:var(--muted);font-size:12px;text-align:center;padding:15px}@media(max-width:700px){.grid,.grid.two,.sets{grid-template-columns:1fr}header{padding:14px}nav button{padding:8px}main{margin:12px auto}.panel{padding:15px}}
 .material-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.material{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:10px}.dot{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 8px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-head{text-align:center;color:var(--muted);font-weight:700;padding:9px}.cal-day{min-height:93px;border:1px solid var(--line);border-radius:9px;padding:8px;overflow:hidden}.cal-empty{min-height:93px}.cal-event{display:block;width:100%;font-size:11px;text-align:left;padding:5px;margin-top:5px;background:#e7f2ff;border:1px solid #c8e1ff;color:#12518a;white-space:normal;overflow-wrap:anywhere}@media(max-width:700px){.material-grid{grid-template-columns:repeat(2,1fr)}.calendar{gap:3px}.cal-day{padding:3px;min-height:72px}.cal-event{font-size:9px;padding:3px}.cal-empty{min-height:72px}}
 
@@ -23,7 +23,7 @@
 .lib-card>img,.sat-cover{object-position:center center;object-fit:contain}
 @media(max-width:600px){.exercise-modal-cover{height:240px}.exercise-modal-animation{height:250px!important}.sat-cover{height:190px}}
 .exercise-modal-video{display:block;width:min(100%,720px);max-height:430px;object-fit:contain;background:#222;margin:0 auto;border-radius:10px}.tech-anim:has(video){padding:10px;background:#edf3fa}.tech-anim video{max-width:100%}.lib-card>img,.sat-cover{object-fit:contain!important;background:#f2f5f9}.exercise-modal-cover{width:min(100%,720px)!important;height:auto!important;max-height:420px!important;object-fit:contain!important}.tech-dialog{width:min(980px,100%)}
-.previous-duration{padding:9px 12px;background:#f2f8ff;border-left:3px solid #2581e6;border-radius:6px;margin-top:12px;color:#183b61}.previous-duration small{color:#607a97}.timer-panel{background:#edf6ff;border:1px solid #bcd8f7;border-radius:12px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:8px}.timer-panel .flex{gap:8px}.timer-panel small{color:#526c88}.exercise-material{margin-top:12px;padding:12px;background:#f2f7fd;border:1px solid #d5e5f6;border-radius:10px}.material-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #d9e4ef;border-radius:8px;background:white;cursor:pointer}.material-option:has(input:checked){background:#dcecff;border-color:#1677e8}.material-option input{width:auto;margin:0;accent-color:#1677e8}.band-picker .dot{width:12px;height:12px;flex:none}.previous-exercise{margin:12px 0;padding:12px;background:#eaf5ee;border:1px solid #b7d9c4;border-radius:10px}.previous-exercise>small{display:block;color:#567365;margin-top:8px}.previous-sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.previous-set{display:flex;flex-direction:column;gap:3px;min-width:120px;padding:8px 11px;background:white;border:1px solid #d5e7db;border-radius:8px}.previous-set strong{font-size:12px}.previous-set span{font-size:13px}.previous-set small{font-size:11px;color:#527361}.exercise-history{margin-top:12px;border-top:1px solid #c8dff6;padding-top:10px}.exercise-history summary{cursor:pointer;color:#125a9d;font-weight:700;padding:6px 0}.history-scroll{max-height:380px;overflow:auto}.history-entry{padding:10px 0;border-bottom:1px solid #dce8f4}.history-entry .previous-sets{margin-top:7px}</style></head><body><header><div class="brand-wrap"><img class="brand-logo" src="gym-pro-logo.webp" alt="Logotipo GYM PRO, atleta con mancuernas"><div class="brand-wordmark"><strong>GYM <span style="color:#55b7ff">PRO</span></strong><small>V54.10 · Rutinas Full Body y gomas</small></div></div><nav id="nav"><button data-page="train" class="active">Entrenar</button><button data-page="cardio">Cardio</button><button data-page="progress">Mi progreso</button><button data-page="library">Ejercicios</button><button data-page="saturday">Sábado</button><button data-page="settings">Ajustes</button></nav></header><main id="app"></main><footer>Datos guardados en este navegador · Sincroniza con Drive desde Ajustes</footer><script>
+.previous-duration{padding:9px 12px;background:#f2f8ff;border-left:3px solid #2581e6;border-radius:6px;margin-top:12px;color:#183b61}.previous-duration small{color:#607a97}.timer-panel{background:#edf6ff;border:1px solid #bcd8f7;border-radius:12px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:8px}.timer-panel .flex{gap:8px}.timer-panel small{color:#526c88}.exercise-material{margin-top:12px;padding:12px;background:#f2f7fd;border:1px solid #d5e5f6;border-radius:10px}.material-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #d9e4ef;border-radius:8px;background:white;cursor:pointer}.material-option:has(input:checked){background:#dcecff;border-color:#1677e8}.material-option input{width:auto;margin:0;accent-color:#1677e8}.band-picker .dot{width:12px;height:12px;flex:none}.previous-exercise{margin:12px 0;padding:12px;background:#eaf5ee;border:1px solid #b7d9c4;border-radius:10px}.previous-exercise>small{display:block;color:#567365;margin-top:8px}.previous-sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.previous-set{display:flex;flex-direction:column;gap:3px;min-width:120px;padding:8px 11px;background:white;border:1px solid #d5e7db;border-radius:8px}.previous-set strong{font-size:12px}.previous-set span{font-size:13px}.previous-set small{font-size:11px;color:#527361}.exercise-history{margin-top:12px;border-top:1px solid #c8dff6;padding-top:10px}.exercise-history summary{cursor:pointer;color:#125a9d;font-weight:700;padding:6px 0}.history-scroll{max-height:380px;overflow:auto}.history-entry{padding:10px 0;border-bottom:1px solid #dce8f4}.history-entry .previous-sets{margin-top:7px}</style></head><body><header><div class="brand-wrap"><img class="brand-logo" src="gym-pro-logo.webp" alt="Logotipo GYM PRO, atleta con mancuernas"><div class="brand-wordmark"><strong>GYM <span style="color:#55b7ff">PRO</span></strong><small>V54.11 · Rutinas Full Body y gomas</small></div></div><nav id="nav"><button data-page="train" class="active">Entrenar</button><button data-page="cardio">Cardio</button><button data-page="progress">Mi progreso</button><button data-page="library">Ejercicios</button><button data-page="saturday">Sábado</button><button data-page="settings">Ajustes</button></nav></header><main id="app"></main><footer>Datos guardados en este navegador · Sincroniza con Drive desde Ajustes</footer><script>
 'use strict';
 
 const cardioTech={
@@ -141,21 +141,30 @@ function materialPickerHTML(x,i,mode){
  if(!options.some(o=>o.id===selected))options.splice(options.length-1,0,{id:selected,label:selected==='tunturi'?'Minibandas Tunturi':selected});
  return `<div class="exercise-material"><strong>Material utilizado</strong><div class="flex" style="margin-top:7px">${options.map(o=>`<label class="material-option"><input type="radio" name="material-${i}" data-material-exercise="${i}" value="${o.id}" ${selected===o.id?'checked':''}>${esc(o.label)}</label>`).join('')}</div></div>`;
 }
+function getBandSet(material){
+ if(material==='legacy')return {name:'Gomas anteriores',bands:(db.equipment?.bands||seed.equipment.bands).map((b,i)=>({id:'old'+i,name:b.name,kg:Number(b.kg)||0,color:b.color||'#888'}))};
+ return NEW_BAND_SETS[material];
+}
+function bandTotal(material,ids){
+ const set=getBandSet(material);
+ if(!set)return 0;
+ return Math.round((ids||[]).reduce((sum,id)=>sum+(set.bands.find(b=>b.id===id)?.kg||0),0)*10)/10;
+}
 function bandSelectionHTML(name,v,i,j,material){
- const set=NEW_BAND_SETS[material];
- if(!set)return material==='legacy'?`<small>Indica los colores de tus gomas anteriores en «Peso / goma».</small>`:'';
+ const set=getBandSet(material);
+ if(!set)return '';
  const ids=Array.isArray(v.bandIds)?v.bandIds:[];
  return `<div class="band-picker" style="margin-top:8px;padding:8px;background:#edf5ff;border-radius:8px">
  <small>Resistencia utilizada en esta serie (puedes combinar bandas):</small>
  <div class="flex" style="margin-top:5px">${set.bands.map(b=>`<label style="display:flex;align-items:center;gap:5px;background:white;padding:6px;border-radius:7px"><input type="checkbox" style="width:auto;margin:0" data-band-id="${i}_${j}" value="${b.id}" ${ids.includes(b.id)?'checked':''}><span class="dot" style="display:inline-block;margin:0;background:${b.color}"></span>${esc(b.name)} · ${b.kg} kg</label>`).join('')}</div>
+ <small><strong>Resistencia nominal combinada: <span data-band-total>${ids.length?bandTotal(material,ids).toLocaleString('es-ES')+' kg':'—'}</span></strong> · Orientativa; varía con el estiramiento.</small>
  </div>`;
 }
 function bandDescription(v){
  if(!v?.bandSet)return '';
- if(v.bandSet==='legacy')return 'Gomas anteriores';
- const set=NEW_BAND_SETS[v.bandSet];if(!set)return '';
+ const set=getBandSet(v.bandSet);if(!set)return '';
  const parts=(v.bandIds||[]).map(id=>set.bands.find(b=>b.id===id)).filter(Boolean);
- return set.name+(parts.length?' · '+parts.map(b=>b.name+' '+(b.kg+' kg nominales')).join(' + '):' · sin resistencia seleccionada');
+ return set.name+(parts.length?' · '+parts.map(b=>b.name+' '+(b.kg+' kg nominales')).join(' + ')+' · total '+bandTotal(v.bandSet,v.bandIds).toLocaleString('es-ES')+' kg nominales':' · sin resistencia seleccionada');
 }
 function bindBandPickers(scope,items,persist,redraw){
  scope.querySelectorAll('[data-material-exercise]').forEach(ch=>ch.addEventListener('change',()=>{
@@ -164,7 +173,7 @@ function bindBandPickers(scope,items,persist,redraw){
   // Los valores manuales no se borran al cambiar de material.
   x.material=ch.value;
   x.values??=[];
-  x.values.forEach(v=>{v.bandSet=ch.value==='proiron'||ch.value==='tunturi'?ch.value:'';v.bandIds=[]});
+  x.values.forEach(v=>{v.bandSet=getBandSet(ch.value)?ch.value:'';v.bandIds=[]});
   persist();redraw();
  }));
  scope.querySelectorAll('[data-band-id]').forEach(ch=>ch.addEventListener('change',()=>{
@@ -173,12 +182,18 @@ function bindBandPickers(scope,items,persist,redraw){
   x.values??=[];x.values[j]??={};
   const v=x.values[j];v.bandSet=x.material;
   const ids=new Set(v.bandIds||[]);ch.checked?ids.add(ch.value):ids.delete(ch.value);
-  v.bandIds=[...ids];persist();
+  v.bandIds=[...ids];
+  const total=v.bandIds.length?bandTotal(v.bandSet,v.bandIds).toLocaleString('es-ES')+' kg nominales':'';
+  v.load=total;
+  const loadInput=scope.querySelector('#w'+i+'_'+(j+1));if(loadInput)loadInput.value=total;
+  persist();
+  const totalLabel=ch.closest('.band-picker')?.querySelector('[data-band-total]');
+  if(totalLabel)totalLabel.textContent=v.bandIds.length?bandTotal(v.bandSet,v.bandIds).toLocaleString('es-ES')+' kg':'—';
  }));
 }
 
 // V54.8: referencia de la última sesión guardada, sin convertirla en resultados de hoy.
-// V54.10: historial por ejercicio, con última sesión visible y desplegable de sesiones anteriores.
+// V54.11: historial por ejercicio, con última sesión visible y desplegable de sesiones anteriores.
 function exerciseHistoryRecords(name,mode){
  const workouts=(db.workouts||[]).filter(w=>w&&Array.isArray(w.exercises))
   .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.id)||0)-(Number(a.id)||0));
