@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.11 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b4d"><title>GYM PRO V54.12 · Rutinas y registros</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>
 :root{--nav:#102b4d;--blue:#1677e8;--bg:#eef3f9;--text:#183250;--muted:#647994;--line:#d9e4ef;--green:#0c9869}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,Segoe UI,Arial}header{background:var(--nav);color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header strong{font-size:25px}nav{display:flex;gap:7px;flex-wrap:wrap}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:var(--text);font-weight:650}nav button{background:transparent;color:#dceaff;border:0}nav button.active,.choice.active{background:var(--blue);color:white;border-color:var(--blue)}main{max-width:1150px;margin:22px auto;padding:0 16px 50px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #193d6010}h1{font-size:25px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 8px}p{line-height:1.5}.muted,small{color:var(--muted)}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:13px;font-weight:650}input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd9e7;border-radius:8px;background:#fff;color:var(--text);font:inherit}textarea{min-height:100px;resize:vertical}.primary{background:var(--blue);color:white;border-color:var(--blue)}.secondary{background:#e9f3ff;border-color:#c8def7}.danger{color:#ad3340}.pill{background:#e8f3ff;color:#1761ac;padding:5px 10px;border-radius:20px;font-size:12px}.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.exercise h3{margin:0 0 4px}.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.set{background:#f5f8fc;padding:10px;border-radius:10px}.set strong{font-size:12px}.set .grid{grid-template-columns:1fr 1fr;gap:7px}.note{background:#f2f7fd;border-left:4px solid var(--blue);padding:12px;border-radius:7px}.hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.stat{padding:13px;background:#f4f8fd;border-radius:10px}.stat strong{font-size:22px;display:block}.chart{width:100%;height:235px;background:#f8fbff;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}footer{color:var(--muted);font-size:12px;text-align:center;padding:15px}@media(max-width:700px){.grid,.grid.two,.sets{grid-template-columns:1fr}header{padding:14px}nav button{padding:8px}main{margin:12px auto}.panel{padding:15px}}
 .material-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.material{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:10px}.dot{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 8px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-head{text-align:center;color:var(--muted);font-weight:700;padding:9px}.cal-day{min-height:93px;border:1px solid var(--line);border-radius:9px;padding:8px;overflow:hidden}.cal-empty{min-height:93px}.cal-event{display:block;width:100%;font-size:11px;text-align:left;padding:5px;margin-top:5px;background:#e7f2ff;border:1px solid #c8e1ff;color:#12518a;white-space:normal;overflow-wrap:anywhere}@media(max-width:700px){.material-grid{grid-template-columns:repeat(2,1fr)}.calendar{gap:3px}.cal-day{padding:3px;min-height:72px}.cal-event{font-size:9px;padding:3px}.cal-empty{min-height:72px}}
 
@@ -23,7 +23,7 @@
 .lib-card>img,.sat-cover{object-position:center center;object-fit:contain}
 @media(max-width:600px){.exercise-modal-cover{height:240px}.exercise-modal-animation{height:250px!important}.sat-cover{height:190px}}
 .exercise-modal-video{display:block;width:min(100%,720px);max-height:430px;object-fit:contain;background:#222;margin:0 auto;border-radius:10px}.tech-anim:has(video){padding:10px;background:#edf3fa}.tech-anim video{max-width:100%}.lib-card>img,.sat-cover{object-fit:contain!important;background:#f2f5f9}.exercise-modal-cover{width:min(100%,720px)!important;height:auto!important;max-height:420px!important;object-fit:contain!important}.tech-dialog{width:min(980px,100%)}
-.previous-duration{padding:9px 12px;background:#f2f8ff;border-left:3px solid #2581e6;border-radius:6px;margin-top:12px;color:#183b61}.previous-duration small{color:#607a97}.timer-panel{background:#edf6ff;border:1px solid #bcd8f7;border-radius:12px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:8px}.timer-panel .flex{gap:8px}.timer-panel small{color:#526c88}.exercise-material{margin-top:12px;padding:12px;background:#f2f7fd;border:1px solid #d5e5f6;border-radius:10px}.material-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #d9e4ef;border-radius:8px;background:white;cursor:pointer}.material-option:has(input:checked){background:#dcecff;border-color:#1677e8}.material-option input{width:auto;margin:0;accent-color:#1677e8}.band-picker .dot{width:12px;height:12px;flex:none}.previous-exercise{margin:12px 0;padding:12px;background:#eaf5ee;border:1px solid #b7d9c4;border-radius:10px}.previous-exercise>small{display:block;color:#567365;margin-top:8px}.previous-sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.previous-set{display:flex;flex-direction:column;gap:3px;min-width:120px;padding:8px 11px;background:white;border:1px solid #d5e7db;border-radius:8px}.previous-set strong{font-size:12px}.previous-set span{font-size:13px}.previous-set small{font-size:11px;color:#527361}.exercise-history{margin-top:12px;border-top:1px solid #c8dff6;padding-top:10px}.exercise-history summary{cursor:pointer;color:#125a9d;font-weight:700;padding:6px 0}.history-scroll{max-height:380px;overflow:auto}.history-entry{padding:10px 0;border-bottom:1px solid #dce8f4}.history-entry .previous-sets{margin-top:7px}</style></head><body><header><div class="brand-wrap"><img class="brand-logo" src="gym-pro-logo.webp" alt="Logotipo GYM PRO, atleta con mancuernas"><div class="brand-wordmark"><strong>GYM <span style="color:#55b7ff">PRO</span></strong><small>V54.11 · Rutinas Full Body y gomas</small></div></div><nav id="nav"><button data-page="train" class="active">Entrenar</button><button data-page="cardio">Cardio</button><button data-page="progress">Mi progreso</button><button data-page="library">Ejercicios</button><button data-page="saturday">Sábado</button><button data-page="settings">Ajustes</button></nav></header><main id="app"></main><footer>Datos guardados en este navegador · Sincroniza con Drive desde Ajustes</footer><script>
+.previous-duration{padding:9px 12px;background:#f2f8ff;border-left:3px solid #2581e6;border-radius:6px;margin-top:12px;color:#183b61}.previous-duration small{color:#607a97}.timer-panel{background:#edf6ff;border:1px solid #bcd8f7;border-radius:12px;padding:12px;margin:12px 0;display:flex;flex-direction:column;gap:8px}.timer-panel .flex{gap:8px}.timer-panel small{color:#526c88}.exercise-material{margin-top:12px;padding:12px;background:#f2f7fd;border:1px solid #d5e5f6;border-radius:10px}.material-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #d9e4ef;border-radius:8px;background:white;cursor:pointer}.material-option:has(input:checked){background:#dcecff;border-color:#1677e8}.material-option input{width:auto;margin:0;accent-color:#1677e8}.band-picker .dot{width:12px;height:12px;flex:none}.previous-exercise{margin:12px 0;padding:12px;background:#eaf5ee;border:1px solid #b7d9c4;border-radius:10px}.previous-exercise>small{display:block;color:#567365;margin-top:8px}.previous-sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.previous-set{display:flex;flex-direction:column;gap:3px;min-width:120px;padding:8px 11px;background:white;border:1px solid #d5e7db;border-radius:8px}.previous-set strong{font-size:12px}.previous-set span{font-size:13px}.previous-set small{font-size:11px;color:#527361}.exercise-history{margin-top:12px;border-top:1px solid #c8dff6;padding-top:10px}.exercise-history summary{cursor:pointer;color:#125a9d;font-weight:700;padding:6px 0}.history-scroll{max-height:380px;overflow:auto}.history-entry{padding:10px 0;border-bottom:1px solid #dce8f4}.history-entry .previous-sets{margin-top:7px}</style></head><body><header><div class="brand-wrap"><img class="brand-logo" src="gym-pro-logo.webp" alt="Logotipo GYM PRO, atleta con mancuernas"><div class="brand-wordmark"><strong>GYM <span style="color:#55b7ff">PRO</span></strong><small>V54.12 · Rutinas Full Body y gomas</small></div></div><nav id="nav"><button data-page="train" class="active">Entrenar</button><button data-page="cardio">Cardio</button><button data-page="progress">Mi progreso</button><button data-page="library">Ejercicios</button><button data-page="saturday">Sábado</button><button data-page="settings">Ajustes</button></nav></header><main id="app"></main><footer>Datos guardados en este navegador · Sincroniza con Drive desde Ajustes</footer><script>
 'use strict';
 
 const cardioTech={
@@ -193,7 +193,7 @@ function bindBandPickers(scope,items,persist,redraw){
 }
 
 // V54.8: referencia de la última sesión guardada, sin convertirla en resultados de hoy.
-// V54.11: historial por ejercicio, con última sesión visible y desplegable de sesiones anteriores.
+// V54.12: historial por ejercicio, con última sesión visible y desplegable de sesiones anteriores.
 function exerciseHistoryRecords(name,mode){
  const workouts=(db.workouts||[]).filter(w=>w&&Array.isArray(w.exercises))
   .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Number(b.id)||0)-(Number(a.id)||0));
@@ -425,20 +425,84 @@ function jsonpLoad(url,timeout=30000){return new Promise((resolve,reject)=>{let 
 async function cloudRead(){if(!syncConfigured())throw Error('URL de Apps Script incorrecta');let r=await jsonpLoad(syncCfg.url);if(!r||r.ok===false)throw Error(r?.error||'Respuesta no válida');return r.payload||null}
 async function cloudWrite(env){let body=new URLSearchParams({action:'save',payload:JSON.stringify(env)});await fetch(syncCfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body})}
 function compatibleRemote(r){return r&&r.app==='GYM_PRO'&&r.schema===54&&r.data?.version===38&&Array.isArray(r.data.workouts)&&Array.isArray(r.data.body)}
-async function syncNow(manual=true){if(syncBusy)return;if(!syncConfigured())return syncStatus('Introduce una URL /exec válida');if(!manual&&!syncCfg.lastSyncedAt)return;syncBusy=true;syncStatus('Sincronizando con Drive…');try{let remote=await cloudRead(),localTs=+db._syncModifiedAt||0,remoteTs=+remote?.updatedAt||0,base=+syncCfg.lastSyncedAt||0;
-if(remote&&!compatibleRemote(remote)){syncStatus('Drive contiene datos de una versión anterior. No se han modificado.');if(!manual||!confirm('ATENCIÓN: Drive contiene una copia de GYM PRO anterior. ¿Quieres reemplazarla por los registros nuevos de V54? Guarda antes una copia de la versión antigua.'))return;}
-if(!remote||!compatibleRemote(remote)){if(!manual)return;db._syncModifiedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(db));await cloudWrite({app:'GYM_PRO',schema:54,updatedAt:db._syncModifiedAt,data:db});await new Promise(r=>setTimeout(r,1800));let check=await cloudRead();if(!compatibleRemote(check)||+check.updatedAt!==db._syncModifiedAt)throw Error('Drive no confirmó el guardado');syncCfg.lastSyncedAt=db._syncModifiedAt;saveSyncCfg();syncStatus('✓ Primera copia V54 confirmada en Drive');return}
-if(localTs>base&&remoteTs>base&&localTs!==remoteTs){if(!manual){syncStatus('Hay cambios en dos dispositivos: sincroniza manualmente para resolverlos.');return}if(confirm('Hay cambios distintos. Aceptar = descargar Drive; Cancelar = conservar los datos locales y subirlos.')){syncApplying=true;db=remote.data;db.saturday??=[];ensureNewEquipment();localStorage.setItem(KEY,JSON.stringify(db));syncApplying=false;syncCfg.lastSyncedAt=remoteTs;saveSyncCfg();render();syncStatus('✓ Datos descargados de Drive');return}}
-if(remoteTs>localTs&&!(localTs>base&&remoteTs>base)){syncApplying=true;db=remote.data;db.saturday??=[];ensureNewEquipment();localStorage.setItem(KEY,JSON.stringify(db));syncApplying=false;syncCfg.lastSyncedAt=remoteTs;saveSyncCfg();render();syncStatus('✓ Datos descargados de Drive');return}
-if(localTs>remoteTs){await cloudWrite({app:'GYM_PRO',schema:54,updatedAt:localTs,data:db});await new Promise(r=>setTimeout(r,1800));let check=await cloudRead();if(+check?.updatedAt!==localTs)throw Error('Drive no confirmó el guardado');syncCfg.lastSyncedAt=localTs;saveSyncCfg();syncStatus('✓ Copia actualizada en Drive');return}
-syncCfg.lastSyncedAt=Math.max(remoteTs,base);saveSyncCfg();syncStatus('✓ Todo sincronizado')
-}catch(e){syncStatus('⚠ '+e.message);console.error(e)}finally{syncBusy=false}}
+// V54.12: reconciliación por registros para no perder sesiones creadas en dispositivos distintos.
+function mergeSyncData(local,remote,localTs,remoteTs){
+ const newerLocal=localTs>=remoteTs;
+ const merged=clone(newerLocal?local:remote);
+ for(const field of ['workouts','cardio','body','saturday','reviews']){
+  const result=new Map();
+  for(const entry of (remote[field]||[]))if(entry&&entry.id!=null)result.set(String(entry.id),clone(entry));
+  for(const entry of (local[field]||[]))if(entry&&entry.id!=null){
+   const id=String(entry.id);
+   if(!result.has(id)||newerLocal)result.set(id,clone(entry));
+  }
+  merged[field]=[...result.values()];
+ }
+ merged._syncModifiedAt=Math.max(localTs,remoteTs,Date.now());
+ return merged;
+}
+function syncCollectionsMatch(a,b){
+ return ['workouts','cardio','body','saturday','reviews'].every(field=>{
+  const ids=x=>new Set((x?.[field]||[]).filter(v=>v&&v.id!=null).map(v=>String(v.id)));
+  const left=ids(a),right=ids(b);
+  return left.size===right.size&&[...left].every(id=>right.has(id));
+ });
+}
+async function syncNow(manual=true){
+ if(syncBusy)return;
+ if(!syncConfigured())return syncStatus('Introduce una URL /exec válida');
+ if(!manual&&!syncCfg.lastSyncedAt)return;
+ syncBusy=true;syncStatus('Sincronizando con Drive…');
+ try{
+  const remote=await cloudRead();
+  if(remote&&!compatibleRemote(remote)){
+   syncStatus('Drive contiene datos de una versión anterior. No se han modificado.');
+   if(!manual||!confirm('Drive contiene una versión anterior. ¿Reemplazarla por la V54 actual? Conserva antes una copia JSON.'))return;
+  }
+  if(!compatibleRemote(remote)){
+   if(!manual)return;
+   const stamp=Date.now();db._syncModifiedAt=stamp;localStorage.setItem(KEY,JSON.stringify(db));
+   await cloudWrite({app:'GYM_PRO',schema:54,updatedAt:stamp,data:db});
+   await new Promise(r=>setTimeout(r,1800));
+   const check=await cloudRead();
+   if(!compatibleRemote(check)||+check.updatedAt!==stamp)throw Error('Drive no confirmó el guardado');
+   syncCfg.lastSyncedAt=stamp;saveSyncCfg();syncStatus('✓ Primera copia confirmada en Drive');return;
+  }
+  const localTs=Number(db._syncModifiedAt)||0,remoteTs=Number(remote.updatedAt)||0;
+  const base=Number(syncCfg.lastSyncedAt)||0;
+  const localChanged=localTs>base,remoteChanged=remoteTs>base;
+  if(localChanged&&remoteChanged&&localTs!==remoteTs){
+   // Nunca escoger una copia entera y descartar sesiones de otro dispositivo.
+   const merged=mergeSyncData(db,remote.data,localTs,remoteTs);
+   const stamp=merged._syncModifiedAt;
+   await cloudWrite({app:'GYM_PRO',schema:54,updatedAt:stamp,data:merged});
+   await new Promise(r=>setTimeout(r,1800));
+   const check=await cloudRead();
+   if(!compatibleRemote(check)||+check.updatedAt!==stamp||!syncCollectionsMatch(check.data,merged))throw Error('Drive no confirmó la unión de registros');
+   syncApplying=true;db=merged;ensureNewEquipment();localStorage.setItem(KEY,JSON.stringify(db));syncApplying=false;
+   syncCfg.lastSyncedAt=stamp;saveSyncCfg();render();syncStatus('✓ Registros de ambos dispositivos reunidos y sincronizados');return;
+  }
+  if(remoteTs>localTs){
+   syncApplying=true;db=remote.data;db.saturday??=[];ensureNewEquipment();localStorage.setItem(KEY,JSON.stringify(db));syncApplying=false;
+   syncCfg.lastSyncedAt=remoteTs;saveSyncCfg();render();syncStatus('✓ Datos descargados de Drive');return;
+  }
+  if(localTs>remoteTs){
+   await cloudWrite({app:'GYM_PRO',schema:54,updatedAt:localTs,data:db});
+   await new Promise(r=>setTimeout(r,1800));
+   const check=await cloudRead();
+   if(!compatibleRemote(check)||+check.updatedAt!==localTs)throw Error('Drive no confirmó el guardado');
+   syncCfg.lastSyncedAt=localTs;saveSyncCfg();syncStatus('✓ Copia actualizada en Drive');return;
+  }
+  syncCfg.lastSyncedAt=Math.max(remoteTs,base);saveSyncCfg();syncStatus('✓ Todo sincronizado');
+ }catch(e){syncStatus('⚠ '+e.message);console.error(e)}finally{syncApplying=false;syncBusy=false}
+}
 window.addEventListener('online',()=>{if(syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false)});
 window.addEventListener('focus',()=>{if(syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false)});
 
 render();
 if(syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false);
+setInterval(()=>{if(!document.hidden&&navigator.onLine&&syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false)},60000);
 </script><script>
 /* GYM PRO - Ampliacion de seguimiento corporal (28-11-2026)
    Cargar DESPUES del script principal de index.html. No modifica rutinas ni registros existentes. */
@@ -575,4 +639,4 @@ if(syncCfg.auto&&syncCfg.lastSyncedAt)syncNow(false);
   if(typeof page!=='undefined'&&page==='progress')render();
 })();
 
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Sin registro offline:',e)));}</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(e=>console.warn('Sin registro offline:',e)));}</script></body></html>
