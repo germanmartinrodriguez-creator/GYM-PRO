@@ -639,4 +639,85 @@ setInterval(()=>{if(!document.hidden&&navigator.onLine&&syncCfg.auto&&syncCfg.la
   if(typeof page!=='undefined'&&page==='progress')render();
 })();
 
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(e=>console.warn('Sin registro offline:',e)));}</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(e=>console.warn('Sin registro offline:',e)));}</script><script id="gympro-import-completo-v1">/* GYM PRO: ampliacion del importador de ChatGPT. Solo cambia el manejo de JSON.
+   Conserva otros campos de los registros existentes y no modifica entrenamientos. */
+(function () {
+  'use strict';
+  if (typeof bodyProgress !== 'function') return;
+  const previousBodyProgress = bodyProgress;
+  bodyProgress = function (box) {
+    previousBodyProgress(box);
+    const importButton = document.getElementById('importBody');
+    const exampleButton = document.getElementById('exampleBody');
+    const pasteField = document.getElementById('pasteBody');
+    if (!importButton || !exampleButton || !pasteField) return;
+
+    const fields = [
+      ['weight','peso'], ['waist','cintura'], ['hip','cadera'],
+      ['neck','cuello'], ['shoulders','hombros'], ['chest','pecho'],
+      ['armLeft','brazoIzquierdo'], ['armRight','brazoDerecho'],
+      ['thighLeft','musloIzquierdo'], ['thighRight','musloDerecho'],
+      ['calfLeft','pantorrillaIzquierda'], ['calfRight','pantorrillaDerecha'],
+      ['fatPercent','grasaPorcentaje'], ['fatKg','grasaKg'],
+      ['muscleKg','masaMuscularKg'], ['skeletalMuscleKg','musculoEsqueleticoKg'],
+      ['waterKg','aguaKg'], ['visceralIndex','indiceVisceral']
+    ];
+    exampleButton.onclick = function () {
+      pasteField.value = JSON.stringify({
+        fecha:'2026-12-19', peso:115.35, cintura:126, cadera:107,
+        grasaPorcentaje:47.0, grasaKg:54.2, masaMuscularKg:57.1,
+        musculoEsqueleticoKg:34.7, aguaKg:44.9, indiceVisceral:20,
+        comentario:'Ejemplo de estructura: sustituir por los datos reales.',
+        sensaciones:'Las medidas completas se añaden cada cuatro semanas.'
+      }, null, 2);
+    };
+    importButton.onclick = function () {
+      const feedback = document.getElementById('importFeedback');
+      try {
+        let o = JSON.parse(pasteField.value);
+        if (Array.isArray(o)) {
+          if (o.length !== 1) throw Error('Pega un único registro cada vez.');
+          o = o[0];
+        }
+        if (!o || typeof o !== 'object' || Array.isArray(o)) throw Error('Formato JSON inválido.');
+        const date = o.fecha ?? o.date;
+        if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+            !Number.isFinite(Date.parse(date+'T12:00:00')) ||
+            new Date(date+'T12:00:00').toISOString().slice(0,10) !== date)
+          throw Error('Fecha inválida: utiliza AAAA-MM-DD.');
+        const allowed = new Set(['fecha','date','comentario','comment','sensaciones','feelings', ...fields.flat()]);
+        const unknown = Object.keys(o).filter(k => !allowed.has(k));
+        if (unknown.length) throw Error('Campos no reconocidos: '+unknown.join(', '));
+        const entry = {date};
+        for (const [target, alias] of fields) {
+          const raw = o[alias] ?? o[target];
+          if (raw === undefined || raw === null || raw === '') continue;
+          if (typeof raw !== 'number' && typeof raw !== 'string') throw Error('Valor no numérico en '+alias);
+          const n = typeof raw === 'string' ? Number(raw.trim().replace(',','.')) : raw;
+          if (!Number.isFinite(n) || n <= 0 || n > 500) throw Error('Valor incorrecto en '+alias);
+          entry[target] = n;
+        }
+        if (entry.weight === undefined && entry.waist === undefined && entry.hip === undefined)
+          throw Error('Incluye al menos peso, cintura o cadera.');
+        for (const [target,alias,max] of [['comment','comentario',6000],['feelings','sensaciones',3000]]) {
+          const val = o[alias] ?? o[target];
+          if (val === undefined || val === null) continue;
+          if (typeof val !== 'string') throw Error('Texto no válido en '+alias);
+          entry[target] = val.slice(0,max);
+        }
+        const idx = db.body.findIndex(x=>x.date===date);
+        if (idx >= 0) {
+          if (!confirm('Ya existe una medición del '+date+'. ¿Actualizar únicamente los campos aportados?')) return;
+          db.body[idx] = {...db.body[idx],...entry};
+        } else {
+          db.body.push(entry);
+        }
+        save();render();notice('Seguimiento completo incorporado correctamente.');
+      } catch(e) {
+        if (feedback) feedback.textContent = 'No se ha importado: '+e.message;
+      }
+    };
+  };
+  if (typeof page !== 'undefined' && page === 'progress') render();
+})();
+</script></body></html>
