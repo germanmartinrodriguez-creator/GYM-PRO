@@ -617,36 +617,56 @@ setInterval(()=>{if(!document.hidden&&navigator.onLine&&syncCfg.auto&&syncCfg.la
       '<div class="flex"><button class="primary" id="seg_import">Validar e importar historial</button></div>'+ 
       '<p id="seg_bulk_status" class="muted" role="status"></p>';
     panel.after(bulk);
+    // GYMPRO_BULK_FITDAYS_20261219
     document.getElementById('seg_import').onclick=()=>{
       const status=document.getElementById('seg_bulk_status');
       try{
         const source=JSON.parse(document.getElementById('seg_bulk').value);
         if(!Array.isArray(source)||!source.length||source.length>500)throw Error('Se requiere una lista de 1 a 500 registros.');
+        const fields=[
+          ['weight','peso'],['waist','cintura'],['hip','cadera'],
+          ['neck','cuello'],['shoulders','hombros'],['chest','pecho'],
+          ['armLeft','brazoIzquierdo'],['armRight','brazoDerecho'],
+          ['thighLeft','musloIzquierdo'],['thighRight','musloDerecho'],
+          ['calfLeft','pantorrillaIzquierda'],['calfRight','pantorrillaDerecha'],
+          ['fatPercent','grasaPorcentaje'],['fatKg','grasaKg'],
+          ['muscleKg','masaMuscularKg'],['skeletalMuscleKg','musculoEsqueleticoKg'],
+          ['waterKg','aguaKg'],['visceralIndex','indiceVisceral']
+        ];
+        const allowed=new Set(['fecha','date','comentario','comment','sensaciones','feelings',...fields.flat()]);
         const seen=new Set(),validated=[];
         for(const [i,o] of source.entries()){
           if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Registro '+(i+1)+' invalido.');
+          const unknown=Object.keys(o).filter(k=>!allowed.has(k));
+          if(unknown.length)throw Error('Campos no reconocidos en registro '+(i+1)+': '+unknown.join(', '));
           const date=o.fecha??o.date;
-          if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+'T12:00:00').toISOString().slice(0,10)!==date)throw Error('Fecha invalida en registro '+(i+1));
-          if(seen.has(date))throw Error('Fecha repetida dentro del archivo: '+date);
+          if(typeof date!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)||new Date(date+'T12:00:00').toISOString().slice(0,10)!==date)throw Error('Fecha invalida en registro '+(i+1));
+          if(seen.has(date))throw Error('Fecha repetida: '+date);
           seen.add(date);
           const entry={date};let count=0;
-          for(const [target,alias] of [['weight','peso'],['waist','cintura'],['hip','cadera']]){
+          for(const [target,alias] of fields){
             const raw=o[alias]??o[target];
             if(raw===undefined||raw===null||raw==='')continue;
-            const n=Number(String(raw).replace(',','.'));
-            if(!Number.isFinite(n)||n<=0||n>500)throw Error('Valor incorrecto en '+alias+' ('+date+')');
+            if(typeof raw!=='string'&&typeof raw!=='number')throw Error('Valor no numerico: '+alias+' ('+date+')');
+            const n=Number(String(raw).trim().replace(',','.'));
+            if(!Number.isFinite(n)||n<=0||n>500)throw Error('Valor incorrecto: '+alias+' ('+date+')');
             entry[target]=n;count++;
           }
-          if(!count)throw Error('Sin medidas en '+date);
-          if(typeof o.comentario==='string')entry.comment=o.comentario.slice(0,6000);
-          if(typeof o.sensaciones==='string')entry.feelings=o.sensaciones.slice(0,3000);
+          for(const [target,alias,max] of [['comment','comentario',6000],['feelings','sensaciones',3000]]){
+            const raw=o[alias]??o[target];
+            if(raw===undefined||raw===null)continue;
+            if(typeof raw!=='string')throw Error('Texto invalido: '+alias+' ('+date+')');
+            entry[target]=raw.slice(0,max);
+            count++;
+          }
+          if(!count)throw Error('Registro sin datos: '+date);
           validated.push(entry);
         }
         const overwrite=document.getElementById('seg_overwrite').checked;
         const existing=validated.filter(x=>db.body.some(y=>y.date===x.date));
         const insert=validated.length-existing.length;
         const update=overwrite?existing.length:0;
-        if(!confirm('Se incorporaran '+insert+' registros nuevos y se actualizaran '+update+'. '+(existing.length&&!overwrite?existing.length+' fechas existentes se omitiran. ':'')+'¿Continuar?'))return;
+        if(!confirm('Se incorporaran '+insert+' registros nuevos y se actualizaran '+update+'. '+(existing.length&&!overwrite?existing.length+' fechas existentes se omitiran. ':'')+'Los campos no aportados se conservaran. ¿Continuar?'))return;
         for(const entry of validated){
           const ix=db.body.findIndex(x=>x.date===entry.date);
           if(ix<0)db.body.push(entry);
