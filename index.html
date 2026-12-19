@@ -545,6 +545,54 @@ setInterval(()=>{if(!document.hidden&&navigator.onLine&&syncCfg.auto&&syncCfg.la
   };
   bodyProgress = function (box) {
     previous(box);
+    // GYMPRO_PROGRESS_PATCH_20261219
+
+    // Panel de evolución: sustituye el resumen antiguo de un único registro.
+    const oldSummary=box.querySelector('.panel');
+    if(oldSummary){
+      const history=db.body.slice().sort((a,b)=>a.date.localeCompare(b.date));
+      const metrics=[['Peso','weight','kg'],['Cintura','waist','cm'],['Cadera','hip','cm'],['Cuello','neck','cm'],['Hombros','shoulders','cm'],['Pecho','chest','cm'],['Brazo izquierdo','armLeft','cm'],['Brazo derecho','armRight','cm'],['Muslo izquierdo','thighLeft','cm'],['Muslo derecho','thighRight','cm'],['Pantorrilla izquierda','calfLeft','cm'],['Pantorrilla derecha','calfRight','cm'],['Grasa estimada (%)','fatPercent','%'],['Grasa estimada (kg)','fatKg','kg'],['Masa muscular estimada','muscleKg','kg'],['Músculo esquelético estimado','skeletalMuscleKg','kg'],['Agua corporal estimada','waterKg','kg'],['Índice visceral estimado','visceralIndex','']];
+      const fmt=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:2});
+      const esc2=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const summary=metrics.slice(0,3).map(([label,key,unit])=>{
+        const valid=history.filter(x=>x[key]!=null&&Number.isFinite(Number(x[key])));
+        if(!valid.length)return '<div class="stat"><small>'+label+'</small><strong>Sin datos</strong></div>';
+        const first=valid[0],last=valid.at(-1),delta=Number(last[key])-Number(first[key]);
+        const comparison=valid.length>1?'Desde '+first.date.slice(8,10)+'/'+first.date.slice(5,7)+'/'+first.date.slice(0,4)+': '+(delta>0?'+':'')+fmt(delta)+' '+unit:'Solo un registro: faltan datos anteriores';
+        return '<div class="stat"><small>'+label+'</small><strong>'+fmt(last[key])+' '+unit+'</strong><small>'+comparison+'</small></div>';
+      }).join('');
+      const panel=document.createElement('section');panel.className='panel';
+      panel.innerHTML='<h2>Evolución corporal</h2><p class="muted">Las diferencias se calculan desde el primer registro disponible de cada medida. Las estimaciones de Fitdays no son mediciones exactas de grasa o músculo.</p><div class="grid">'+summary+'</div><h3>Gráficas de evolución</h3><label>Selecciona la medida <select id="seg_metric" style="width:100%;padding:10px"></select></label><div id="seg_graph" style="margin-top:16px"></div><p class="muted">Las medidas mensuales necesitan dos fechas registradas para dibujar una evolución.</p>';
+      oldSummary.replaceWith(panel);
+      const select=panel.querySelector('#seg_metric');
+      select.innerHTML=metrics.map(([label,key,unit])=>'<option value="'+key+'">'+esc2(label)+(unit?' ('+unit+')':'')+'</option>').join('');
+      const draw=()=>{const metric=metrics.find(x=>x[1]===select.value),data=history.filter(x=>x[metric[1]]!=null&&Number.isFinite(Number(x[metric[1]]))).map(x=>({date:x.date,y:Number(x[metric[1]])}));panel.querySelector('#seg_graph').innerHTML=data.length>=2?lineChart(data,metric[0]):'<p class="muted">Solo hay '+data.length+' registro(s) de '+esc2(metric[0])+'. Añade al menos dos mediciones de fechas diferentes.</p>'};
+      select.addEventListener('change',draw);draw();
+    }
+    // Importación completa sin borrar campos previos de fechas existentes.
+    const importButton=document.getElementById('importBody');
+    const exampleButton=document.getElementById('exampleBody');
+    if(exampleButton)exampleButton.onclick=()=>{document.getElementById('pasteBody').value=JSON.stringify({fecha:'2026-12-19',peso:115.35,cintura:126,cadera:107,grasaPorcentaje:47,grasaKg:54.2,masaMuscularKg:57.1,musculoEsqueleticoKg:34.7,aguaKg:44.9,indiceVisceral:20,comentario:'Ejemplo: sustituir por los datos reales',sensaciones:'Ejemplo'},null,2)};
+    if(importButton)importButton.onclick=()=>{
+      const feedback=document.getElementById('importFeedback');
+      try{
+        let o=JSON.parse(document.getElementById('pasteBody').value);
+        if(Array.isArray(o)){if(o.length!==1)throw Error('Pega un solo registro');o=o[0]}
+        if(!o||typeof o!=='object'||Array.isArray(o))throw Error('JSON inválido');
+        const date=o.fecha??o.date;
+        if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+'T12:00:00').toISOString().slice(0,10)!==date)throw Error('Fecha inválida');
+        const fields=[['weight','peso'],['waist','cintura'],['hip','cadera'],['neck','cuello'],['shoulders','hombros'],['chest','pecho'],['armLeft','brazoIzquierdo'],['armRight','brazoDerecho'],['thighLeft','musloIzquierdo'],['thighRight','musloDerecho'],['calfLeft','pantorrillaIzquierda'],['calfRight','pantorrillaDerecha'],['fatPercent','grasaPorcentaje'],['fatKg','grasaKg'],['muscleKg','masaMuscularKg'],['skeletalMuscleKg','musculoEsqueleticoKg'],['waterKg','aguaKg'],['visceralIndex','indiceVisceral']];
+        const allowed=new Set(['fecha','date','comentario','comment','sensaciones','feelings',...fields.flat()]);
+        const unknown=Object.keys(o).filter(k=>!allowed.has(k));if(unknown.length)throw Error('Campos desconocidos: '+unknown.join(', '));
+        const entry={date};for(const [target,alias] of fields){let raw=o[alias]??o[target];if(raw==null||raw==='')continue;const n=typeof raw==='string'?Number(raw.trim().replace(',','.')):raw;if(typeof n!=='number'||!Number.isFinite(n)||n<=0||n>500)throw Error('Valor incorrecto: '+alias);entry[target]=n}
+        if(!('weight'in entry)&&!('waist'in entry)&&!('hip'in entry))throw Error('Incluye peso, cintura o cadera');
+        for(const [target,alias,max] of [['comment','comentario',6000],['feelings','sensaciones',3000]]){const value=o[alias]??o[target];if(value!==undefined){if(typeof value!=='string')throw Error('Texto inválido: '+alias);entry[target]=value.slice(0,max)}}
+        const idx=db.body.findIndex(x=>x.date===date);
+        if(idx>=0){if(!confirm('Ya existe la fecha '+date+'. ¿Actualizar solo los campos aportados?'))return;db.body[idx]={...db.body[idx],...entry}}else db.body.push(entry);
+        save();render();notice('Mediciones incorporadas correctamente');
+      }catch(e){feedback.textContent='No se ha importado: '+e.message}
+    };
+
     const panel=document.createElement('section');
     panel.className='panel';
     panel.innerHTML='<h2>Seguimiento corporal completo</h2>'+ 
