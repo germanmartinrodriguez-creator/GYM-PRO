@@ -673,7 +673,40 @@ setInterval(()=>{if(!document.hidden&&navigator.onLine&&syncCfg.auto&&syncCfg.la
           else if(overwrite)db.body[ix]={...db.body[ix],...entry};
         }
         if(insert||update)save();
-        render();notice('Historial incorporado: '+insert+' nuevos, '+update+' actualizados.');
+// GYMPRO_IMPORT_VERIFY_20261219
+        // Verifica que los campos importados llegan al historial y al almacenamiento local.
+        const checks=validated.map(entry=>({date:entry.date,fields:Object.keys(entry).filter(k=>k!=='date')}));
+        const verify=(source)=>{
+          const rows=source?.body;
+          if(!Array.isArray(rows))return 'No se encuentra el historial';
+          for(const check of checks){
+            const row=rows.find(x=>x.date===check.date);
+            if(!row)return 'Falta la fecha '+check.date;
+            const expected=validated.find(x=>x.date===check.date);
+            for(const k of check.fields){
+              if(row[k]!==expected[k])return 'Dato no guardado: '+k+' en '+check.date;
+            }
+          }
+          return null;
+        };
+        const memoryError=verify(db);
+        if(memoryError)throw Error('Error interno al incorporar: '+memoryError);
+        const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+        const diskError=verify(saved);
+        if(diskError)throw Error('El almacenamiento local no conserva los datos: '+diskError);
+        const imported=validated.reduce((n,x)=>n+Object.keys(x).filter(k=>k!=='date'&&k!=='weight'&&k!=='waist'&&k!=='hip').length,0);
+        // El aviso indica los campos realmente verificados, no solo el número de fechas.
+        alert('Importación verificada: '+validated.length+' fechas y '+imported+' campos adicionales guardados localmente.');
+        // Comprobación posterior: si Drive u otra sesión reemplaza los datos, se informa.
+        setTimeout(()=>{
+          try{
+            const now=JSON.parse(localStorage.getItem(KEY)||'null');
+            const err=verify(now);
+            if(err)alert('AVISO: Los datos importados han cambiado después de guardarse ('+err+'). Comprueba la sincronización con Drive antes de importar de nuevo.');
+          }catch(e){alert('No se pudo verificar el historial tras la sincronización: '+e.message)}
+        },4500);
+
+        render();
       }catch(err){status.textContent='No se ha importado nada: '+err.message;}
     };
 
